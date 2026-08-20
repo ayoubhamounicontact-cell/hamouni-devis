@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+  <html lang="fr">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAMOUNI Studio — Estimation de projet</title>
+<meta name="description" content="Photographe et vidéaste à Paris. Obtenez une estimation instantanée pour votre projet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#121110; --ink-2:#1c1a17; --ink-3:#26231e; --line:#38342a;
+    --paper:#EDE7DA; --paper-dim:#a79e82; --paper-faint:#6b6552;
+          --gold:#c9a24b; --gold-dim:#7d6633;
+          --danger:#d9764a;
+          --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Inter', -apple-system, sans-serif;
+}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+  .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;mix-blend-mode:difference;}
+  .nav .word{font-family:var(--serif);font-size:18px;letter-spacing:2px;}
+  .nav .cta{font-size:11px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--paper);padding:9px 18px;text-decoration:none;color:var(--paper);}
+  .hero{position:relative;height:100vh;min-height:560px;display:flex;align-items:flex-end;overflow:hidden;}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.15) 0%,rgba(18,17,16,.25) 45%,rgba(18,17,16,.94) 100%);}
+      .hero-inner{position:relative;z-index:2;padding:0 32px 64px;width:100%;}
+  .hero-inner .eyebrow{opacity:.9;}
+  .hero-inner h1{font-size:clamp(38px,7vw,64px);line-height:1.05;color:var(--paper);margin:10px 0 18px;}
+  .hero-inner p{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--paper-dim);max-width:440px;margin:0 0 30px;line-height:1.5;}
+  .scrolldown{position:absolute;bottom:22px;right:32px;z-index:2;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--paper-dim);writing-mode:vertical-rl;display:flex;align-items:center;gap:10px;}
+  .scrolldown::after{content:'';width:1px;height:40px;background:var(--gold);}
+      .btn{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:2px;padding:15px 30px;font-family:var(--sans);font-weight:500;border:1px solid transparent;}
+  .btn-gold{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+  .btn-gold:hover{background:#dcb567;}
+    .btn-ghost{background:transparent;color:var(--paper);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--paper-dim);}
+  .btn[disabled]{opacity:.35;pointer-events:none;}
+  .intro{padding:90px 0 70px;border-bottom:1px solid var(--line);}
+  .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;}
+  .intro h2{font-size:30px;line-height:1.25;margin-bottom:18px;}
+  .intro p.lead{color:var(--paper-dim);line-height:1.7;font-size:15px;}
+  .intro-photo{aspect-ratio:4/5;overflow:hidden;border-radius:2px;}
+  .intro-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15);}
+  @media(max-width:680px){.intro-grid{grid-template-columns:1fr;}.intro-photo{order:-1;max-width:280px;margin:0 auto;}}
+  .configurator{padding:90px 0 100px;}
+  .frame-counter{display:flex;align-items:center;gap:10px;margin-bottom:40px;}
+  .frame-counter .fnum{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:2px;white-space:nowrap;}
+  .frame-counter .track{flex:1;height:1px;background:var(--line);position:relative;}
+  .frame-counter .fill{position:absolute;left:0;top:0;height:1px;background:var(--gold);transition:width .35s ease;}
+  .frame-counter .fcount{font-size:11px;color:var(--paper-faint);white-space:nowrap;}
+  .step-title{font-size:22px;margin-bottom:26px;}
+  .field{margin-bottom:22px;}
+      .flabel{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--paper-dim);margin-bottom:9px;}
+  .ipt,select,textarea{width:100%;background:#0e0c0a;border:1px solid var(--line);border-radius:2px;padding:13px 14px;color:var(--paper);font-size:15px;font-family:var(--sans);}
+  .ipt:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-dim);}
+  textarea{min-height:90px;resize:vertical;}
+  .pill{display:block;width:100%;text-align:left;background:#0e0c0a;border:1px solid var(--line);border-radius:2px;padding:14px 16px;margin-bottom:10px;color:var(--paper);font-size:15px;font-family:var(--sans);cursor:pointer;transition:.15s;}
+  .pill:hover{border-color:var(--paper-faint);}
+  .pill.active{border-color:var(--gold);background:#241f14;color:var(--gold);}
+  .pill-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:520px){.pill-grid{grid-template-columns:1fr;}}
+  .check-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--ink-3);cursor:pointer;font-size:15px;}
+  .check-row input{width:17px;height:17px;accent-color:var(--gold);}
+  .err{color:var(--danger);font-size:12px;margin-top:6px;display:block;}
+  .step-nav{display:flex;justify-content:space-between;margin-top:36px;}
+  .card{background:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:24px 26px;}
+  .recap-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ink-3);font-size:14.5px;}
+  .recap-row span:first-child{color:#cbc4b0;}
+      .recap-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;margin-top:6px;}
+  .recap-total .t1{font-family:var(--serif);font-size:19px;}
+  .recap-total .t2{font-family:var(--serif);font-size:24px;color:var(--gold);}
+  .confirm{text-align:center;padding:60px 30px;}
+  .confirm .cimg{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 22px;border:1px solid var(--line);}
+  .confirm h2{font-size:26px;color:var(--gold);margin-bottom:14px;}
+  .confirm p{color:#c9c3b0;line-height:1.7;font-size:15px;max-width:420px;margin:0 auto 26px;}
+    .confirm .contacts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+  footer{border-top:1px solid var(--line);padding:50px 0 60px;}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;}
+  footer .word{font-family:var(--serif);font-size:20px;}
+  footer .meta{font-size:13px;color:var(--paper-dim);line-height:1.9;}
+  footer .meta a{text-decoration:none;color:var(--paper-dim);}
+  footer .meta a:hover{color:var(--gold);}
+  footer .settings-link{font-size:10px;color:var(--ink-3);text-decoration:none;}
+  footer .settings-link:hover{color:var(--paper-faint);}
+  #adminView, #app{display:none;}
+  #adminView.show, #app.show{display:block;}
+  .num{width:100%;background:#0e0c0a;border:1px solid var(--line);border-radius:2px;padding:12px 14px;color:var(--paper);font-size:15px;}
+  @media(max-width:600px){
+    .nav{padding:14px 18px;}
+    .nav .word{font-size:15px;}
+    .nav .cta{padding:7px 12px;font-size:10px;letter-spacing:1px;}
+    .hero-inner{padding:0 20px 48px;}
+    .intro{padding:60px 0 46px;}
+    .configurator{padding:60px 0 90px;}
+    .card{padding:18px 16px;}
+    .step-nav .btn{padding:14px 20px;font-size:11px;}
+}
+  .chat-fab{position:fixed;bottom:24px;right:24px;z-index:60;background:var(--gold);color:var(--ink);border:none;border-radius:30px;padding:14px 20px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);font-family:var(--sans);}
+  @media(max-width:600px){.chat-fab{right:14px;bottom:14px;padding:12px 16px;font-size:12px;}}
+  .overlay-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .25s;}
+  .overlay-bg.open{opacity:1;pointer-events:auto;}
+  .chat-panel{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:var(--ink-2);border-left:1px solid var(--line);z-index:70;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;}
+  .chat-panel.open{transform:translateX(0);}
+  @media(max-width:600px){.chat-panel{width:100%;}}
+  .chat-header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+  .chat-header .ctitle{font-family:var(--serif);font-size:17px;color:var(--gold);}
+  .chat-header .csub{font-size:11.5px;color:var(--paper-faint);margin-top:3px;}
+  .chat-close{background:none;border:none;color:var(--paper-dim);font-size:24px;cursor:pointer;line-height:1;padding:4px;}
+  .chat-body{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;}
+  .chat-bubble{max-width:88%;padding:11px 14px;border-radius:8px;margin-bottom:10px;font-size:14px;line-height:1.55;white-space:pre-wrap;}
+  .chat-bubble.mine{align-self:flex-end;background:#241f14;color:var(--gold);border:1px solid #4a3d1f;}
+  .chat-bubble.theirs{align-self:flex-start;background:var(--ink-3);border:1px solid var(--line);color:#c9c3b0;}
+    .chat-foot{border-top:1px solid var(--line);padding:14px 20px 20px;flex-shrink:0;}
+  .chat-contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+  .chat-contact input:first-child{grid-column:1 / -1;}
+  .chat-input-row{display:flex;gap:8px;margin-bottom:10px;}
+  .chat-input-row input{flex:1;}
+</style>
+    </head>
+    <body>
+
+    <div class="overlay-bg" id="chatOverlay" onclick="toggleChat(false)"></div>
+    <button class="chat-fab" onclick="toggleChat(true)">💬 Projet particulier ?</button>
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-header">
+        <div>
+          <div class="ctitle">Un projet particulier ?</div>
+      <div class="csub">Expliquez-nous votre projet, on revient vers vous</div>
+        </div>
+        <button class="chat-close" onclick="toggleChat(false)" aria-label="Fermer">×</button>
+      </div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="chat-foot" id="chatFootForm">
+        <div class="chat-input-row">
+          <input class="ipt" id="chatInput" placeholder="Décrivez votre projet…" onkeydown="if(event.key==='Enter'){event.preventDefault();addChatMessage();}">
+          <button class="btn btn-ghost" style="padding:12px 16px;" onclick="addChatMessage()">Ajouter</button>
+        </div>
+        <div class="chat-contact">
+          <input class="ipt" id="chatNom" placeholder="Nom complet">
+          <input class="ipt" id="chatEmail" placeholder="Email">
+          <input class="ipt" id="chatTel" placeholder="Téléphone">
+        </div>
+        <span class="err" id="chatErr"></span>
+        <button class="btn btn-gold" style="width:100%;margin-top:8px;" onclick="sendChatRequest()">Envoyer ma demande</button>
+  </div>
+</div>
+
+<nav class="nav">
+  <span class="word">HAMOUNI Studio</span>
+  <a href="#configurateur" class="cta">Estimer mon projet</a>
+    </nav>
+
+    <div id="app" class="show">
+
+      <section class="hero">
+        <img src="img/hero.jpg" alt="Ayoub Hamouni en tournage">
+        <div class="hero-inner">
+          <p class="eyebrow">Photographie — Vidéo — Direction artistique · Paris</p>
+      <h1>L'image, pensée<br>comme une signature.</h1>
+      <p>Ayoub Hamouni, réalisateur de contenus visuels pour la gastronomie, les événements et les marques d'exception.</p>
+          <a href="#configurateur" class="btn btn-gold">Estimer mon projet</a>
+        </div>
+        <div class="scrolldown">Défiler</div>
+      </section>
+
+      <section class="intro">
+        <div class="wrap intro-grid">
+          <div>
+            <p class="eyebrow" style="margin-bottom:14px;">À propos</p>
+            <h2>Une approche cinéma, appliquée au réel.</h2>
+        <p class="lead">Basé à Paris, j'accompagne restaurateurs, marques et particuliers dans la création de contenus visuels haut de gamme — de la prise de vue au montage final. Chaque projet est cadré, tarifé et livré avec la même exigence.</p>
+          </div>
+          <div class="intro-photo"><img src="img/portrait.jpg" alt="Ayoub Hamouni au montage"></div>
+        </div>
+      </section>
+
+      <section class="configurator wrap" id="configurateur">
+        <p class="eyebrow" style="margin-bottom:8px;">Devis instantané</p>
+        <h2 style="font-size:30px;margin-bottom:36px;">Configurez votre projet</h2>
+    <div id="flow"></div>
+  </section>
+
+    </div>
+
+    <div id="adminView">
+      <div class="wrap" style="padding:70px 0 100px;">
+        <p class="eyebrow" style="margin-bottom:8px;">Espace pro</p>
+        <h2 style="font-size:26px;margin-bottom:30px;">Réglages tarifaires</h2>
+    <div id="adminFields"></div>
+    <p style="font-size:12px;color:var(--paper-faint);margin-top:20px;">Ces réglages sont enregistrés dans ce navigateur et s'appliquent immédiatement au configurateur.</p>
+        <a href="#configurateur" onclick="showApp()" class="btn btn-ghost" style="margin-top:24px;">← Retour au site</a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap foot-grid">
+        <div>
+          <p class="word">HAMOUNI Studio</p>
+          <p class="meta" style="margin-top:8px;">Paris, France</p>
+        </div>
+        <div class="meta">
+          <div><a href="mailto:ayoubhamouni.contact@gmail.com">ayoubhamouni.contact@gmail.com</a></div>
+          <div><a href="tel:+33659085355">06 59 08 53 55</a></div>
+          <div><a href="https://instagram.com/hamouni.ay" target="_blank" rel="noopener">@hamouni.ay</a></div>
+        </div>
+      </div>
+      <div class="wrap" style="margin-top:34px;">
+        <a href="#admin" onclick="showAdmin()" class="settings-link">Espace pro</a>
+      </div>
+    </footer>
+
+    <script>
+    const STUDIO = { name:"HAMOUNI Studio", email:"ayoubhamouni.contact@gmail.com", phone:"06 59 08 53 55", phoneWa:"33659085355", currency:"€" };
+
+const DEFAULT_CONFIG = {
+    photo:{hourly:180, halfday:600, day:900, extraPhotographer:300, album:250},
+        video:{shootDay:900, montage:350, extraVideographer:500, reel:80},
+        options:{drone:150, audio:100, subtitles:80, expressPct:20, travelPerKm:1.5, freeTravelKm:30}
+          };
+
+function loadConfig(){
+    try{ const s=localStorage.getItem('hamouni-config'); if(s) return JSON.parse(s); }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+}
+function saveConfig(c){ localStorage.setItem('hamouni-config', JSON.stringify(c)); }
+let CONFIG = loadConfig();
+
+const PROJECT_TYPES = [
+{id:"mariage",label:"Mariage",guests:true},
+  {id:"anniversaire",label:"Anniversaire",guests:true},
+  {id:"evenement_prive",label:"Événement privé",guests:true},
+  {id:"evenement_pro",label:"Événement professionnel",guests:true},
+  {id:"entreprise",label:"Entreprise / corporate",guests:false},
+  {id:"portrait",label:"Shooting portrait",guests:false},
+  {id:"mode",label:"Mode",guests:false},
+  {id:"immobilier",label:"Immobilier",guests:false},
+  {id:"produit",label:"Produit",guests:false},
+  {id:"social",label:"Réseaux sociaux",guests:false},
+  {id:"clip",label:"Clip musical",guests:false},
+  {id:"interview",label:"Interview",guests:false},
+  {id:"pub",label:"Publicité",guests:false},
+  {id:"tiktok",label:"Contenu TikTok / Reels",guests:false},
+  {id:"autre",label:"Autre",guests:false}
+];
+const DURATIONS=[{id:"hourly",label:"1 heure"},{id:"halfday",label:"Demi-journée"},{id:"day",label:"Journée complète"}];
+const VIDEO_LENGTHS=[{id:"1-2",label:"1 à 2 minutes"},{id:"3-5",label:"3 à 5 minutes"},{id:"6-10",label:"6 à 10 minutes"},{id:"10+",label:"Plus de 10 minutes"}];
+
+function euro(n){ return Math.round(n).toLocaleString('fr-FR')+' '+STUDIO.currency; }
+
+let A = {serviceType:null, projectType:null, duration:"hourly", numPhotographers:1, numVideographers:1, numReels:0, videoLength:"3-5", guests:"", location:"", date:"", travelKm:0, drone:false, audio:false, subtitles:false, album:false, express:false};
+let contact = {prenom:"", nom:"", email:"", tel:"", message:""};
+  let step = 0;
+  const TOTAL_STEPS = 5;
+
+  function computePrice(){
+  const items=[];
+  const wantsPhoto = A.serviceType==="photo"||A.serviceType==="both";
+  const wantsVideo = A.serviceType==="video"||A.serviceType==="both";
+  if(wantsPhoto){
+    const durLabel = DURATIONS.find(d=>d.id===A.duration)?.label||"1 heure";
+    items.push({label:`Photographie — ${durLabel}`, amount:CONFIG.photo[A.duration]||CONFIG.photo.hourly});
+    const extraPh = Math.max(0,(A.numPhotographers||1)-1);
+    if(extraPh>0) items.push({label:`Photographe(s) supplémentaire(s) x${extraPh}`, amount:extraPh*CONFIG.photo.extraPhotographer});
+    if(A.album) items.push({label:"Album photo", amount:CONFIG.photo.album});
+}
+  if(wantsVideo){
+    items.push({label:"Tournage vidéo (journée)", amount:CONFIG.video.shootDay});
+    items.push({label:"Montage et étalonnage", amount:CONFIG.video.montage});
+    const extraVi = Math.max(0,(A.numVideographers||1)-1);
+    if(extraVi>0) items.push({label:`Vidéaste(s) supplémentaire(s) x${extraVi}`, amount:extraVi*CONFIG.video.extraVideographer});
+    const reels = A.numReels||0;
+    if(reels>0) items.push({label:`Formats courts (Reels/TikTok) x${reels}`, amount:reels*CONFIG.video.reel});
+    if(A.audio) items.push({label:"Enregistrement audio dédié", amount:CONFIG.options.audio});
+    if(A.subtitles) items.push({label:"Sous-titres", amount:CONFIG.options.subtitles});
+}
+  if(A.drone) items.push({label:"Prise de vue drone", amount:CONFIG.options.drone});
+  const km = Math.max(0,(A.travelKm||0)-CONFIG.options.freeTravelKm);
+  if(km>0) items.push({label:`Déplacement (${km} km au-delà de ${CONFIG.options.freeTravelKm} km)`, amount:km*CONFIG.options.travelPerKm});
+  let subtotal = items.reduce((s,i)=>s+i.amount,0);
+  let expressFee=0;
+  if(A.express){ expressFee = subtotal*(CONFIG.options.expressPct/100); items.push({label:`Livraison express (+${CONFIG.options.expressPct}%)`, amount:expressFee}); }
+  const total = subtotal+expressFee;
+  const needsValidation = (A.numPhotographers||1)>3 || (A.numVideographers||1)>3 || A.serviceType==="both" || A.projectType==="entreprise";
+  return {items, total, needsValidation};
+}
+
+function projectMeta(){ return PROJECT_TYPES.find(p=>p.id===A.projectType); }
+
+function render(){
+    const el = document.getElementById('flow');
+  const wantsPhoto = A.serviceType==="photo"||A.serviceType==="both";
+  const wantsVideo = A.serviceType==="video"||A.serviceType==="both";
+
+  if(window.__sent){
+    const {total, needsValidation} = computePrice();
+    el.innerHTML = `
+            <div class="card confirm">
+              <img class="cimg" src="img/confirmation.jpg" alt="">
+              <h2>Demande envoyée</h2>
+        <p>${STUDIO.name} a bien reçu votre demande${needsValidation?" et revient vers vous rapidement avec un devis personnalisé":""}.
+        ${!needsValidation?` Estimation transmise&nbsp;: à partir de ${euro(total)}.`:""}
+        Si votre messagerie ne s'est pas ouverte automatiquement, contactez-nous directement.</p>
+                  <div class="contacts">
+                    <a class="btn btn-gold" href="mailto:${STUDIO.email}">Écrire un email</a>
+          <a class="btn btn-ghost" href="https://wa.me/${STUDIO.phoneWa}" target="_blank" rel="noopener">WhatsApp</a>
+                  </div>
+                </div>`;
+    return;
+  }
+
+  let inner = `<div class="frame-counter"><span class="fnum">F${String(step+1).padStart(2,'0')}</span><div class="track"><div class="fill" style="width:${((step+1)/TOTAL_STEPS)*100}%"></div></div><span class="fcount">${step+1} / ${TOTAL_STEPS}</span></div>`;
+
+  if(step===0){
+    inner += `<h3 class="step-title">Type de prestation</h3>`;
+    inner += pill("photo","Photographie","serviceType");
+    inner += pill("video","Vidéo","serviceType");
+    inner += pill("both","Photo + Vidéo","serviceType");
+  }
+  if(step===1){
+    inner += `<h3 class="step-title">Type de projet</h3><div class="pill-grid">`;
+    PROJECT_TYPES.forEach(p=>{ inner += pill(p.id,p.label,"projectType"); });
+    inner += `</div>`;
+  }
+  if(step===2){
+    inner += `<h3 class="step-title">Détails du projet</h3>`;
+    inner += `<div class="field"><label class="flabel">Date souhaitée</label><input class="ipt" type="date" value="${A.date}" oninput="setA('date',this.value)"></div>`;
+    inner += `<div class="field"><label class="flabel">Lieu</label><input class="ipt" placeholder="Ville ou lieu de la prestation" value="${A.location}" oninput="setA('location',this.value)"></div>`;
+    if(projectMeta()?.guests){ inner += `<div class="field"><label class="flabel">Nombre de personnes</label><input class="ipt" type="number" min="0" value="${A.guests}" oninput="setA('guests',this.value)"></div>`; }
+    if(wantsPhoto){
+      inner += `<div class="field"><label class="flabel">Durée de présence photo</label>`;
+      DURATIONS.forEach(d=>{ inner += pill(d.id,d.label,"duration"); });
+      inner += `<label class="flabel" style="margin-top:14px;">Nombre de photographes</label><input class="ipt" type="number" min="1" value="${A.numPhotographers}" oninput="setA('numPhotographers',parseInt(this.value)||1)"></div>`;
+    }
+    if(wantsVideo){
+      inner += `<div class="field"><label class="flabel">Durée finale du film souhaitée</label>`;
+      VIDEO_LENGTHS.forEach(v=>{ inner += pill(v.id,v.label,"videoLength"); });
+      inner += `<label class="flabel" style="margin-top:14px;">Nombre de vidéastes / caméras</label><input class="ipt" type="number" min="1" value="${A.numVideographers}" oninput="setA('numVideographers',parseInt(this.value)||1)">`;
+      inner += `<label class="flabel" style="margin-top:14px;">Formats courts (Reels / TikTok)</label><input class="ipt" type="number" min="0" value="${A.numReels}" oninput="setA('numReels',parseInt(this.value)||0)"></div>`;
+    }
+  }
+  if(step===3){
+    inner += `<h3 class="step-title">Options</h3>`;
+    inner += check("drone","Prise de vue drone");
+    if(wantsVideo){ inner += check("audio","Enregistrement audio dédié"); inner += check("subtitles","Sous-titres"); }
+    if(wantsPhoto){ inner += check("album","Album photo imprimé"); }
+    inner += check("express","Livraison express");
+    inner += `<div class="field" style="margin-top:20px;"><label class="flabel">Distance de déplacement (km, aller simple)</label><input class="ipt" type="number" min="0" value="${A.travelKm}" oninput="setA('travelKm',parseInt(this.value)||0)"></div>`;
+  }
+  if(step===4){
+    const {items, total, needsValidation} = computePrice();
+    inner += `<div class="card" style="margin-bottom:24px;"><h3 style="font-size:17px;color:var(--gold);margin-bottom:10px;">Récapitulatif</h3>`;
+    items.forEach(it=>{ inner += `<div class="recap-row"><span>${it.label}</span><span>${euro(it.amount)}</span></div>`; });
+    inner += `<div class="recap-total"><span class="t1">${needsValidation?"Estimation":"Total"}</span><span class="t2">${needsValidation?"à partir de ":""}${euro(total)}</span></div></div>`;
+    inner += `<div class="field"><label class="flabel">Prénom</label><input class="ipt" value="${contact.prenom}" oninput="setC('prenom',this.value)"></div>`;
+    inner += `<div class="field"><label class="flabel">Nom</label><input class="ipt" value="${contact.nom}" oninput="setC('nom',this.value)"><span class="err" id="err-nom"></span></div>`;
+    inner += `<div class="field"><label class="flabel">Email</label><input class="ipt" value="${contact.email}" oninput="setC('email',this.value)"><span class="err" id="err-email"></span></div>`;
+    inner += `<div class="field"><label class="flabel">Téléphone</label><input class="ipt" value="${contact.tel}" oninput="setC('tel',this.value)"><span class="err" id="err-tel"></span></div>`;
+    inner += `<div class="field"><label class="flabel">Message complémentaire</label><textarea oninput="setC('message',this.value)">${contact.message}</textarea></div>`;
+                                                                                                                                                            }
+
+  inner += `<div class="step-nav">`;
+  inner += step>0 ? `<button class="btn btn-ghost" onclick="goBack()">Retour</button>` : `<span></span>`;
+  if(step<TOTAL_STEPS-1){
+    const disabled = (step===0 && !A.serviceType) || (step===1 && !A.projectType);
+    inner += `<button class="btn btn-gold" ${disabled?"disabled":""} onclick="goNext()">Continuer</button>`;
+      } else {
+          inner += `<button class="btn btn-gold" onclick="submitLead()">Recevoir mon devis</button>`;
+      }
+  inner += `</div>`;
+
+  el.innerHTML = inner;
+}
+
+function pill(id,label,key){
+    return `<button type="button" class="pill ${A[key]===id?'active':''}" onclick="setA('${key}','${id}')">${label}</button>`;
+      }
+function check(key,label){
+    return `<label class="check-row"><input type="checkbox" ${A[key]?"checked":""} onchange="setA('${key}',this.checked)"><span>${label}</span></label>`;
+      }
+      function setA(k,v){ A[k]=v; render(); }
+function setC(k,v){ contact[k]=v; }
+function goNext(){ step=Math.min(TOTAL_STEPS-1,step+1); render(); window.scrollTo({top:document.getElementById('configurateur').offsetTop-20,behavior:'smooth'}); }
+function goBack(){ step=Math.max(0,step-1); render(); }
+
+function submitLead(){
+    const errs={};
+  if(!contact.nom) errs.nom="Entrez votre nom";
+  if(!contact.email || !contact.email.includes('@')) errs.email="Entrez un email valide";
+  if(!contact.tel) errs.tel="Entrez un téléphone";
+  ['nom','email','tel'].forEach(k=>{ const e=document.getElementById('err-'+k); if(e) e.textContent = errs[k]||""; });
+  if(Object.keys(errs).length) return;
+
+  const {items,total,needsValidation} = computePrice();
+  const pt = projectMeta()?.label || A.projectType || "—";
+  let body = `Nouvelle demande de devis via le configurateur\n\n`;
+  body += `Contact: ${contact.prenom} ${contact.nom}\nEmail: ${contact.email}\nTéléphone: ${contact.tel}\n\n`;
+  body += `Type de prestation: ${A.serviceType}\nType de projet: ${pt}\nDate: ${A.date||"non précisée"}\nLieu: ${A.location||"non précisé"}\n\n`;
+  body += `Détail:\n`;
+  items.forEach(it=>{ body += `- ${it.label}: ${euro(it.amount)}\n`; });
+  body += `\n${needsValidation?"Estimation à partir de":"Total"}: ${euro(total)}\n\n`;
+  if(contact.message) body += `Message du client:\n${contact.message}\n`;
+
+  const mailto = `mailto:${STUDIO.email}?subject=${encodeURIComponent('Demande de devis — '+contact.prenom+' '+contact.nom)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+  window.__sent = true;
+  render();
+                          }
+
+render();
+
+const ADMIN_FIELDS = [
+  ["Photographie",[["photo.hourly","Tarif 1 heure (€)"],["photo.halfday","Tarif demi-journée (€)"],["photo.day","Tarif journée (€)"],["photo.extraPhotographer","Photographe supplémentaire (€)"],["photo.album","Album photo (€)"]]],
+  ["Vidéo",[["video.shootDay","Tournage journée (€)"],["video.montage","Montage et étalonnage (€)"],["video.extraVideographer","Vidéaste supplémentaire (€)"],["video.reel","Format court / Reel (€)"]]],
+  ["Options générales",[["options.drone","Drone (€)"],["options.audio","Audio dédié (€)"],["options.subtitles","Sous-titres (€)"],["options.expressPct","Majoration express (%)"],["options.travelPerKm","Déplacement au km (€)"],["options.freeTravelKm","Km offerts avant facturation"]]]
+];
+function getPath(obj,path){ return path.split('.').reduce((o,k)=>o[k],obj); }
+function setPath(obj,path,val){ const parts=path.split('.'); let o=obj; for(let i=0;i<parts.length-1;i++) o=o[parts[i]]; o[parts[parts.length-1]]=val; }
+
+function renderAdmin(){
+  const el = document.getElementById('adminFields');
+  let html = "";
+  ADMIN_FIELDS.forEach(([title,fields])=>{
+    html += `<div class="card" style="margin-bottom:20px;"><h3 style="font-size:16px;color:var(--gold);margin-bottom:14px;">${title}</h3>`;
+    fields.forEach(([path,label])=>{
+      html += `<div class="field"><label class="flabel">${label}</label><input class="num" type="number" value="${getPath(CONFIG,path)}" onchange="updateConfig('${path}',this.value)"></div>`;
+});
+    html += `</div>`;
+});
+  el.innerHTML = html;
+}
+function updateConfig(path,val){ setPath(CONFIG,path,Number(val)); saveConfig(CONFIG); render(); }
+function showAdmin(){ document.getElementById('app').classList.remove('show'); document.getElementById('adminView').classList.add('show'); document.querySelector('.nav').style.display='none'; renderAdmin(); window.scrollTo(0,0); }
+function showApp(){ document.getElementById('adminView').classList.remove('show'); document.getElementById('app').classList.add('show'); document.querySelector('.nav').style.display='flex'; }
+if(location.hash==='#admin') showAdmin();
+
+let chatMessages = [];
+
+function toggleChat(open){
+    document.getElementById('chatPanel').classList.toggle('open', open);
+  document.getElementById('chatOverlay').classList.toggle('open', open);
+  if(open) renderChatBody();
+}
+function renderChatBody(){
+    const el = document.getElementById('chatBody');
+  if(chatMessages.length===0){
+    el.innerHTML = `<div class="chat-bubble theirs">Décrivez votre projet en quelques mots : type de contenu, contexte, date, lieu, contraintes particulières… ${STUDIO.name} revient vers vous rapidement avec une proposition adaptée.</div>`;
+  } else {
+    el.innerHTML = chatMessages.map(m=>`<div class="chat-bubble mine">${m.replace(/</g,'&lt;')}</div>`).join('');
+  }
+  el.scrollTop = el.scrollHeight;
+}
+function addChatMessage(){
+    const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  chatMessages.push(text);
+  input.value='';
+      renderChatBody();
+}
+function sendChatRequest(){
+    const nom = document.getElementById('chatNom').value.trim();
+  const email = document.getElementById('chatEmail').value.trim();
+  const tel = document.getElementById('chatTel').value.trim();
+  const errEl = document.getElementById('chatErr');
+  if(chatMessages.length===0){ errEl.textContent = "Décrivez votre projet avant d'envoyer."; return; }
+  if(!nom || !email || !email.includes('@') || !tel){ errEl.textContent = "Renseignez nom, email et téléphone."; return; }
+  errEl.textContent = '';
+      let body = `Nouvelle demande — projet particulier\n\n`;
+  body += `Contact: ${nom}\nEmail: ${email}\nTéléphone: ${tel}\n\n`;
+  body += `Message du client:\n`;
+  chatMessages.forEach(m=> body += `- ${m}\n`);
+  body += `\n(Projet hors catégories standards — aucune estimation automatique, à étudier.)`;
+  const mailto = `mailto:${STUDIO.email}?subject=${encodeURIComponent('Projet particulier — '+nom)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+  document.getElementById('chatBody').innerHTML = `<div class="chat-bubble theirs">Merci ${nom.split(' ')[0]||''} ! Votre message a été transmis à ${STUDIO.name}, qui revient vers vous rapidement avec une proposition adaptée. Si votre messagerie ne s'est pas ouverte, écrivez directement à ${STUDIO.email}.</div>`;
+  document.getElementById('chatFootForm').style.display='none';
+                          }
+</script>
+  </body>
+  </html>
+  
